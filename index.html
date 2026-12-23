@@ -4,91 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Nurlan Baitleuov, Applied AI Engineer in Kazakhstan. Projects and experiments in bilingual speech recognition, AI evaluation, and education software.">
-  <meta name="theme-color" content="#f6f6f2">
+  <meta name="theme-color" content="#f9f7f3">
   <title>Nurlan Baitleuov · Applied AI Engineer</title>
   <link rel="icon" href="./assets/home-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/home-editorial.css">
 </head>
-<body class="overview">
+<body class="editorial-home">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">NB</span><span>Nurlan Baitleuov</span></a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="./index.html" aria-current="page">Overview</a>
+  <header class="editorial-header">
+    <nav class="editorial-frame editorial-nav" aria-label="Primary">
+      <a class="editorial-monogram" href="./index.html" aria-label="Nurlan Baitleuov home" aria-current="page">NB</a>
+      <div class="editorial-nav-links">
         <a href="./work/index.html">Work</a>
         <a href="./lab/index.html">Lab</a>
         <a href="./about/index.html">About</a>
-      </nav>
-    </div>
-  </header>
-  <main class="shell" id="main">
-    <section class="home-intro" aria-labelledby="home-title">
-      <div>
-        <h1 id="home-title" class="home-title">Nurlan Baitleuov</h1>
-        <p class="home-role">Applied AI Engineer</p>
-        <p class="home-intro-copy">I build and evaluate Kazakh–Russian speech and LLM systems. This is where I document what I built, how I tested it, and what still breaks.</p>
       </div>
-      <div class="home-actions">
-        <a class="button button--secondary" href="./about/index.html#resume">View résumé <svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="home-profile-link" href="https://github.com/kukununu">GitHub <svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="editorial-intro editorial-frame" aria-labelledby="home-title">
+      <h1 id="home-title">Building AI that <span>understands speech.</span></h1>
+      <p class="editorial-byline">Nurlan Baitleuov <span aria-hidden="true">·</span> Applied AI Engineer</p>
+      <div class="editorial-actions">
+        <a href="#selected-work">Explore the work</a>
+        <a href="./lab/index.html">Open Speech Lab</a>
       </div>
     </section>
-    <div class="home-workspace">
-      <section class="home-work" aria-labelledby="work-title">
-        <div class="home-work-head">
-          <h2 id="work-title">Selected work</h2>
-          <a class="home-section-link" href="./work/index.html">Work index <svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        </div>
-        <ul class="home-work-list">
-          <li><a class="home-work-link" href="./work/oquai.html">
-            <span class="home-work-art home-work-art--school"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="10" width="30" height="28" rx="4"/><path d="M9 17h30M16 23h7v9h-7zM28 24h5m-5 6h5"/><circle cx="14" cy="13.5" r=".4" fill="currentColor"/></svg></span>
-            <span class="home-work-copy"><strong>OquAI</strong><span>School diagnostics and a separate workflow for analyzing lesson audio.</span></span>
-            <span class="home-work-arrow"><svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
-          </a></li>
-          <li><a class="home-work-link" href="./work/qazaqspeech.html">
-            <span class="home-work-art home-work-art--speech"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h5m3-7v14m5-19v24m5-28v32m5-24v16m5-12v8m4-4h1"/></svg></span>
-            <span class="home-work-copy"><strong>QazaqSpeech</strong><span>Reproducible word-error checks for synthetic Kazakh and Russian speech.</span></span>
-            <span class="home-work-arrow"><svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
-          </a></li>
-          <li><a class="home-work-link" href="./work/llm-evaluation.html">
-            <span class="home-work-art home-work-art--eval"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12h-3v24h3m16-24h3v24h-3M19.5 25l4 4 7-9"/></svg></span>
-            <span class="home-work-copy"><strong>LLM Evaluation</strong><span>Tests that compare a recommendation, its supporting quote, and its next action.</span></span>
-            <span class="home-work-arrow"><svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
-          </a></li>
-        </ul>
-      </section>
-      <section class="home-specimen" aria-labelledby="signal-title">
-        <div class="home-specimen-head">
-          <div><h2 id="signal-title">Speech Lab</h2><p>See exactly which words a transcript gets wrong.</p></div>
-          <span class="home-example-language">Kazakh example</span>
-        </div>
-        <dl class="home-example">
-          <div><dt>Reference</dt><dd lang="kk">Бүгін біз жаңа тақырыпты <span class="home-token home-token--missing"><span class="home-visually-hidden" lang="en">Missing in candidate: </span>бірге</span> <span class="home-token home-token--changed"><span class="home-visually-hidden" lang="en">Changed in candidate: </span>талқылаймыз</span>.</dd></div>
-          <div><dt>Candidate</dt><dd lang="kk">Бүгін біз жаңа тақырыпты <span class="home-token home-token--changed"><span class="home-visually-hidden" lang="en">Changed word: </span>талқыладық</span>.</dd></div>
-        </dl>
-        <div class="home-example-result">
-          <div><span class="home-wer-caption">Word error rate</span><strong class="home-wer">33.3%</strong></div>
-          <span class="home-wer-detail">1 deletion · 1 substitution<br>6 reference words</span>
-        </div>
-        <div class="home-specimen-foot">
-          <span>Handwritten example. No audio upload.</span>
-          <a class="button home-lab-button" href="./lab/index.html">Open Speech Lab <svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        </div>
-      </section>
-    </div>
-    <section class="home-library" aria-labelledby="library-title">
-      <div>
-        <h2 id="library-title">Explore the code</h2>
-        <p>Public examples with test data, setup steps, and limits documented.</p>
-      </div>
-      <ul class="home-library-list">
-        <li><a href="https://github.com/kukununu/qazaqspeech-benchmark-demo"><span><strong>Speech benchmark</strong><small>Synthetic transcript datasets</small></span><svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
-        <li><a href="https://github.com/kukununu/oquai-inference-demo"><span><strong>Inference service</strong><small>FastAPI queue with a deterministic decoder</small></span><svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
-        <li><a href="https://github.com/kukununu/oquai-llm-evaluation-demo"><span><strong>Evaluation harness</strong><small>Bilingual cases with mocked model outputs</small></span><svg class="home-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+    <figure class="editorial-wave">
+      <img src="./assets/speech-wave.webp" srcset="./assets/speech-wave-small.webp 950w, ./assets/speech-wave.webp 1902w" sizes="100vw" width="1902" height="827" alt="A translucent cobalt glass ribbon curves around a blue sound waveform." fetchpriority="high" decoding="async">
+      <figcaption class="editorial-frame">Speech Lab</figcaption>
+    </figure>
+    <section class="editorial-work editorial-frame" id="selected-work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <ul class="editorial-work-list">
+        <li><a href="./work/oquai.html"><strong>OquAI</strong><span>Applied AI for education</span></a></li>
+        <li><a href="./work/qazaqspeech.html"><strong>QazaqSpeech</strong><span>Speech recognition benchmarks for Kazakh and Russian</span></a></li>
+        <li><a href="./work/llm-evaluation.html"><strong>LLM Evaluation</strong><span>Testing whether model outputs match their evidence</span></a></li>
+      </ul>
+    </section>
+    <section class="editorial-source editorial-frame" aria-labelledby="source-title">
+      <h2 id="source-title">Explore the code</h2>
+      <ul>
+        <li><a href="https://github.com/kukununu/qazaqspeech-benchmark-demo">Speech benchmark</a></li>
+        <li><a href="https://github.com/kukununu/oquai-inference-demo">Inference service</a></li>
+        <li><a href="https://github.com/kukununu/oquai-llm-evaluation-demo">Evaluation harness</a></li>
       </ul>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Nurlan Baitleuov · Applied AI Engineer</span><div class="footer-links"><a href="https://github.com/kukununu">GitHub</a><a href="https://www.linkedin.com/in/nurlan-baitleuov-a789231b5/">LinkedIn</a></div></div></footer>
+  <footer class="editorial-footer editorial-frame">
+    <span>Nurlan Baitleuov</span>
+    <div>
+      <a href="./about/index.html#resume">Résumé</a>
+      <a href="https://github.com/kukununu">GitHub</a>
+      <a href="https://www.linkedin.com/in/nurlan-baitleuov-a789231b5/">LinkedIn</a>
+    </div>
+  </footer>
 </body>
 </html>
