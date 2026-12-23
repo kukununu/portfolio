@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="School diagnostics, from assignment to review">
+  <title>OquAI · Nurlan Baitleuov</title>
+  <link rel="icon" href="../assets/home-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+  .work-page { padding-block:clamp(2.7rem, 8vw, 6rem) 4rem; }
+  .site-nav a[aria-current="location"] { color:var(--accent,#2544c4); background:var(--accent-soft,#e9edff); }
+  .work-page .case-kicker { color:var(--accent,#2544c4); font:600 .76rem/1.4 var(--font-mono,monospace); letter-spacing:.08em; text-transform:uppercase; margin:0 0 1rem; }
+  .work-page .page-head { max-width:53rem; }
+  .work-page .page-title { margin:0; }
+  .work-page .lede { max-width:42rem; margin:1.15rem 0 0; }
+  .case-back { display:inline-block; color:var(--accent,#2544c4); text-decoration:underline; text-underline-offset:.22em; margin-bottom:2.1rem; font-size:.94rem; }
+  .work-grid { list-style:none; margin:clamp(2rem,5vw,4rem) 0 0; padding:0; border-top:1px solid var(--line,#d9dbdf); }
+  .work-grid a { display:grid; grid-template-columns:2rem minmax(0,1.55fr) minmax(0,1fr) auto; align-items:center; gap:clamp(.85rem,3vw,2rem); padding:clamp(1.25rem,3.5vw,2.2rem) .5rem; border-bottom:1px solid var(--line,#d9dbdf); color:var(--ink,#1a1b20); text-decoration:none; }
+  .work-grid a:hover, .work-grid a:focus-visible { background:var(--surface,#fff); }
+  .work-ordinal, .mini-label { font:600 .77rem/1.4 var(--font-mono,monospace); color:var(--muted,#50535d); }
+  .work-grid h2 { margin:0 0 .18rem; font-size:clamp(1.34rem, 3vw, 2.1rem); line-height:1.14; letter-spacing:-.04em; }
+  .work-grid p { margin:0; color:var(--muted,#50535d); }
+  .work-grid .work-arrow { color:var(--accent,#2544c4); font-size:1.25rem; }
+  .work-signpost { display:flex; flex-wrap:wrap; gap:.9rem 1.5rem; justify-content:space-between; align-items:center; margin-top:2rem; padding:1.3rem 1.6rem; background:var(--accent-soft,#e9edff); border-radius:var(--radius,22px); }
+  .work-signpost p { margin:0; }
+  .case-evidence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:2.15rem 0 0; padding:0; overflow:hidden; border:1px solid var(--line,#d9dbdf); background:var(--surface,#fff); border-radius:var(--radius,22px); }
+  .case-evidence > div { min-width:0; padding:clamp(1rem,3.1vw,1.9rem); }
+  .case-evidence > div + div { border-inline-start:1px solid var(--line,#d9dbdf); }
+  .case-evidence dt { color:var(--muted,#50535d); font-size:.875rem; }
+  .case-evidence dd { margin:.2rem 0 0; font-size:clamp(1.38rem,4vw,2.5rem); font-weight:650; line-height:1.13; letter-spacing:-.045em; }
+  .case-evidence small { display:block; margin-top:.43rem; color:var(--muted,#50535d); font-size:.875rem; font-weight:400; letter-spacing:normal; line-height:1.45; }
+  .case-body { display:grid; grid-template-columns:minmax(0,1.57fr) minmax(14rem,.75fr); gap:clamp(1.5rem,5vw,4.3rem); align-items:start; margin-top:clamp(2.7rem,7vw,5.4rem); }
+  .case-section { margin:0 0 2.6rem; }
+  .case-section:last-child { margin-bottom:0; }
+  .case-section h2 { margin:0 0 .55rem; font-size:clamp(1.25rem,3vw,1.9rem); letter-spacing:-.035em; }
+  .case-section p { max-width:66ch; margin:0 0 .75rem; color:var(--muted,#50535d); }
+  .case-section p:last-child { margin-bottom:0; }
+  .case-evidence-card { border:1px solid var(--line,#d9dbdf); background:var(--surface,#fff); border-radius:var(--radius,22px); padding:1.3rem 1.45rem 1.45rem; }
+  .case-evidence-card h2 { margin:0 0 .72rem; font-size:1.15rem; }
+  .case-evidence-card p { margin:.5rem 0 1rem; color:var(--muted,#50535d); font-size:.95rem; }
+  .case-links { list-style:none; margin:0; padding:0; }
+  .case-links li + li { margin-top:.57rem; }
+  .case-links a, .work-signpost a, .case-next a, .case-section a { color:var(--accent,#2544c4); text-decoration:underline; text-underline-offset:.22em; overflow-wrap:anywhere; }
+  .case-flow { display:flex; flex-wrap:wrap; gap:.43rem; margin:.9rem 0 0; padding:0; list-style:none; }
+  .case-flow li { border:1px solid var(--line,#d9dbdf); border-radius:999px; padding:.29rem .7rem; background:var(--surface,#fff); font-size:.86rem; }
+  .case-next { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.8rem 1.4rem; margin:clamp(2.5rem,6vw,4rem) 0 0; padding:1.15rem 0 0; border-top:1px solid var(--line,#d9dbdf); }
+  @media (max-width:44rem) {
+    .case-body { grid-template-columns:minmax(0,1fr); }
+    .work-grid a { grid-template-columns:1.5rem minmax(0,1fr) auto; }
+    .work-grid .work-method { display:none; }
+  }
+  @media (max-width:30rem) {
+    .case-evidence { grid-template-columns:minmax(0,1fr); }
+    .case-evidence > div + div { border-inline-start:0; border-block-start:1px solid var(--line,#d9dbdf); }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">NB</span><span>Nurlan Baitleuov</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Overview</a>
+        <a href="./index.html" aria-current="location">Work</a>
+        <a href="../lab/index.html">Lab</a>
+        <a href="../about/index.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell work-page" id="main" tabindex="-1">
+    <article>
+      <header class="page-head case-intro">
+        <a class="case-back" href="./index.html">← All case studies</a>
+        <p class="case-kicker">01 / Education software</p>
+        <h1 class="page-title">OquAI</h1>
+        <p class="lede">A bilingual school portal with role-scoped results. A separate local audio demo shows how the queue behaves when a job fails.</p>
+      </header>
+      <dl class="case-evidence" aria-label="OquAI evidence at a glance">
+        <div><dt>School diagnostics</dt><dd>Pilot<small>Deployed workflow</small></dd></div>
+        <div><dt>School workflows</dt><dd>KK + RU<small>Kazakh and Russian</small></dd></div>
+        <div><dt>Audio queue demo</dt><dd>202 → job ID<small>Local FastAPI prototype</small></dd></div>
+      </dl>
+      <div class="case-body">
+        <div>
+          <section class="case-section">
+            <h2>What I built</h2>
+            <p>I built a bilingual school portal where staff assign tests, pupils complete them, and authorized staff review class summaries or an individual result. The report distinguishes the overall score from the questions that need another look.</p>
+          </section>
+          <section class="case-section">
+            <h2>An access decision</h2>
+            <p>A teacher’s assignments and result counts should use the same class and subject permissions. Scoping only the detailed reports would still leave school-wide counts visible. I treated the count as part of the same access boundary.</p>
+          </section>
+          <section class="case-section">
+            <h2>Why I split out the audio queue</h2>
+            <p>An upload should return a job ID before processing finishes. The public companion demonstrates this with a FastAPI endpoint, SQLite queue and local worker. A normal job finishes once, an injected transient failure retries once, and an out-of-scope fixture lookup returns <code>404</code>.</p>
+            <ol class="case-flow" aria-label="Processing steps"><li>Upload</li><li>Accepted</li><li>Worker</li><li>Result</li></ol>
+          </section>
+          <section class="case-section">
+            <h2>What this does not prove</h2>
+            <p>The queue demo decodes generated tones, not speech. Its caller-selected tenant is a test fixture, not authentication. It gives no production throughput or classroom recognition guarantee. Next I would measure wait time and processing time separately on representative, consented recordings.</p>
+          </section>
+        </div>
+        <aside class="case-evidence-card" aria-labelledby="inspect-heading">
+          <h2 id="inspect-heading">Inspect the work</h2>
+          <p>The product link goes to the public site. The queue repository is a standalone demo with generated inputs, not a copy of the school service.</p>
+          <ul class="case-links">
+            <li><a href="https://oquai.kz/">Visit the public OquAI site <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/kukununu/oquai-inference-demo">Run the audio queue demo <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </aside>
+      </div>
+      <nav class="case-next" aria-label="Continue reading">
+        <a href="./index.html">← All case studies</a>
+        <a href="./qazaqspeech.html">Next: QazaqSpeech →</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Nurlan Baitleuov · Applied AI Engineer</span>
+      <div class="footer-links"><a href="https://github.com/kukununu">GitHub</a><a href="https://www.linkedin.com/in/nurlan-baitleuov-a789231b5/">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>

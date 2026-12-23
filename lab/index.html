@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare synthetic Kazakh and Russian transcripts and inspect the edits behind word and character error rates.">
+  <title>Speech Lab | Nurlan Baitleuov</title>
+  <link rel="icon" href="../assets/home-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/lab.css">
+  <script src="../assets/lab.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">NB</span><span>Nurlan Baitleuov</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a><a href="../work/index.html">Work</a><a href="./index.html" aria-current="page">Lab</a><a href="../about/index.html">About</a>
+    </nav>
+  </div></header>
+  <main class="shell lab-page" id="main" tabindex="-1">
+    <header class="page-head lab-heading">
+      <p class="eyebrow">Interactive demo <span aria-hidden="true">/</span> 01</p>
+      <h1 class="page-title">Speech Lab</h1>
+      <p class="lede">What did the transcript actually get wrong? Compare two lines of text and see the edits behind the score.</p>
+      <ul class="lab-badges" aria-label="Demo details"><li>Handwritten examples</li><li>Runs in your browser</li><li>No live transcription</li></ul>
+    </header>
+    <section class="lab-studio" id="speech-workbench" aria-labelledby="editor-title">
+      <div class="lab-workbench-hd">
+        <div><p class="lab-kicker">01 / Input</p><h2 id="editor-title">Compare transcripts</h2></div>
+        <button type="button" id="lab-reset" class="lab-reset">Reset text</button>
+      </div>
+      <div class="lab-cases" role="group" aria-label="Example transcripts">
+        <button type="button" data-case="kazakh" aria-pressed="true"><span>01 · KK</span>Missing word</button>
+        <button type="button" data-case="russian" aria-pressed="false"><span>02 · RU</span>Changed detail</button>
+        <button type="button" data-case="mixed" aria-pressed="false"><span>03 · KK + RU</span>Language switch</button>
+        <button type="button" data-case="short" aria-pressed="false"><span>04 · KK</span>Extra words</button>
+      </div>
+      <p class="lab-example-note" id="lab-example-note">The candidate drops “бірге” (together) and changes the last verb.</p>
+      <p id="lab-editor-help" class="lab-editor-help">Edit either line. Scores update as you type. Up to 500 characters per line.</p>
+      <div class="lab-editors">
+        <div><label for="lab-reference">Reference <span>Expected text</span></label><textarea id="lab-reference" maxlength="500" rows="3" lang="kk" spellcheck="false" autocomplete="off" aria-describedby="lab-editor-help">Бүгін біз жаңа тақырыпты бірге талқылаймыз.</textarea></div>
+        <div><label for="lab-hypothesis">Candidate <span>Text to evaluate</span></label><textarea id="lab-hypothesis" maxlength="500" rows="3" lang="kk" spellcheck="false" autocomplete="off" aria-describedby="lab-editor-help">Бүгін біз жаңа тақырыпты талқыладық.</textarea></div>
+      </div>
+      <noscript><p class="lab-noscript">Enable JavaScript to compare transcripts. This page does not run a speech recognition model.</p></noscript>
+    </section>
+    <section class="lab-output" aria-labelledby="result-title">
+      <p class="lab-kicker">02 / Output</p>
+      <h2 id="result-title">Read the result</h2>
+      <p class="lab-sr" id="lab-live" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="lab-metrics">
+        <div class="lab-metric"><span>Word error rate</span><strong id="lab-wer">33.3%</strong><small id="lab-word-count">2 edits / 6 words</small></div>
+        <div class="lab-metric"><span>Character error rate</span><strong id="lab-cer">—</strong><small id="lab-character-count">Counts character edits</small></div>
+        <div class="lab-metric lab-metric-edits"><span>Word edits</span><dl><div><dt>Substitutions</dt><dd id="lab-sub">1</dd></div><div><dt>Deletions</dt><dd id="lab-del">1</dd></div><div><dt>Insertions</dt><dd id="lab-ins">0</dd></div></dl></div>
+      </div>
+      <div class="lab-alignment">
+        <header><h3>Word alignment</h3><span>Reference on top · Candidate below</span></header>
+        <ul class="lab-legend" aria-label="Alignment marks">
+          <li><span class="lab-match">=</span> Match</li><li><span class="lab-substitution">~</span> Changed</li><li><span class="lab-deletion">−</span> Missing</li><li><span class="lab-insertion">+</span> Added</li>
+        </ul>
+        <ol id="lab-alignment" class="lab-tiles" aria-label="Aligned word pairs"></ol>
+        <p id="lab-empty" class="lab-empty" hidden>Enter text to see an alignment.</p>
+      </div>
+    </section>
+    <details class="lab-method">
+      <summary>How the scores are calculated</summary>
+      <div>
+        <p><strong>WER</strong> is the minimum number of word substitutions, deletions and insertions divided by the reference word count. <strong>CER</strong> applies the same idea to Unicode characters, with whitespace excluded in this demo. Extra words can push WER above 100%; an empty reference leaves both rates undefined.</p>
+        <p>Before comparison, the demo lowercases text, normalizes it to Unicode NFC, and treats punctuation and symbols as separators. That keeps Kazakh letters distinct without counting punctuation errors. Equal-cost alignments are possible; the displayed alignment uses a fixed tie-break order.</p>
+        <p>These four text pairs are authored examples. They do not measure model accuracy or contain audio or student data. Edited text stays in this tab; the lab does not save or send it.</p>
+      </div>
+    </details>
+    <p class="lab-next"><a href="../work/qazaqspeech.html">See the QazaqSpeech benchmark case study <span aria-hidden="true">→</span></a></p>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Nurlan Baitleuov · Applied AI Engineer</span><div class="footer-links"><a href="https://github.com/kukununu">GitHub</a><a href="https://www.linkedin.com/in/nurlan-baitleuov-a789231b5/">LinkedIn</a></div></div></footer>
+</body>
+</html>

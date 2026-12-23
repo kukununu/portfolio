@@ -1,0 +1,11 @@
+# Local-only configuration, staging, and preview artifacts
+.env
+.env.*
+*.log
+__pycache__/
+node_modules/
+test-results/
+playwright-report/
+.qa-*
+*.zip
+*.bak
