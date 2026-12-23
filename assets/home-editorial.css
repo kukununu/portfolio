@@ -127,7 +127,6 @@
   padding: 0;
   margin: clamp(1rem, 2.55vw, 2.5rem) 0 0;
 }
-.editorial-work-list li + li { border-top: 1px solid var(--line); }
 .editorial-work-list a {
   color: var(--ink);
   display: grid;
@@ -137,7 +136,7 @@
   padding: clamp(.85rem, 2.5vw, 1.85rem) 0;
   text-decoration: none;
 }
-.editorial-work-list a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; color: var(--accent); }
+.editorial-work-list a:is(:hover, :focus-visible) strong { color: var(--accent); }
 .editorial-work-list strong {
   font-family: var(--editorial-display);
   font-size: clamp(1.65rem, 4.25vw, 3.65rem);
