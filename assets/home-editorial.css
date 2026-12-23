@@ -61,6 +61,26 @@
   color: var(--accent);
   text-decoration-color: currentColor;
 }
+
+/* One pass on pointer hover; touch, reduced-motion and forced colors keep the plain link. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .editorial-actions a:hover:not(:focus-visible) {
+      background-image: linear-gradient(108deg, #173bbf 8%, #4b39ba 42%, #6b2d91 57%, #173bbf 93%);
+      background-size: 230% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-decoration: none;
+      animation: editorial-link-shimmer 620ms ease-out 1 both;
+    }
+  }
+}
+@keyframes editorial-link-shimmer {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+
 .editorial-wave { margin: 0; }
 .editorial-wave img {
   display: block;
