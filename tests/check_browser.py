@@ -113,7 +113,10 @@ def run():
                         })""")
                         check(max(sizes["root"], sizes["body"]) <= sizes["window"] + 1, f"{key}: horizontal overflow {sizes}")
                         nav = first_visible(page.locator("header nav"))
-                        check(nav is not None and nav.get_by_role("link").count() >= 4, f"{key}: expected four navigable sections")
+                        check(nav is not None and nav.get_by_role("link").all_text_contents() == ["NB", "Work", "Lab", "About"], f"{key}: navigation differs from the shared menu")
+                        current = nav.locator("a[aria-current]") if nav else page.locator("header nav a[aria-current]")
+                        expected_current = "NB" if not route else "Work" if route.startswith("work/") else "Lab" if route == "lab/" else "About"
+                        check(current.count() == 1 and current.first.inner_text() == expected_current, f"{key}: incorrect current section")
                         check(not errors, f"{key}: JS/console errors: {errors}")
                         check(not failures, f"{key}: resource failures: {failures}")
                         check(not network, f"{key}: automatic third-party connections: {network}")
