@@ -1,0 +1,38 @@
+/* Pointer-only, single-pass hover color. Keyboard focus and touch remain static. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    :is(.editorial-actions, .editorial-nav, .editorial-source, .editorial-footer, .case-links, .case-next, .work-signpost, .footer-links) a:hover:not(:focus-visible),
+    .case-back:hover:not(:focus-visible),
+    .editorial-work-list a:hover:not(:focus-visible) strong,
+    .work-grid a:hover:not(:focus-visible) h2 {
+      background-image: linear-gradient(108deg, #173bbf 8%, #4b39ba 42%, #6b2d91 57%, #173bbf 93%);
+      background-size: 230% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-decoration-color: #4b39ba;
+      animation: editorial-link-shimmer 620ms ease-out 1 both;
+    }
+    .editorial-actions a:hover:not(:focus-visible),
+    .editorial-work-list a:hover,
+    .work-grid a:hover {
+      text-decoration: none;
+    }
+  }
+  :is(.button, .lab-cases button, .lab-reset):enabled:hover:not(:focus-visible),
+  a.button:hover:not(:focus-visible) {
+    background-image: linear-gradient(108deg, #fff 8%, #e2eaff 42%, #f1e7fb 57%, #fff 93%);
+    background-size: 230% 100%;
+    animation: editorial-link-shimmer 620ms ease-out 1 both;
+  }
+  .lab-cases button[aria-pressed="true"]:hover:not(:focus-visible) {
+    background-image: linear-gradient(108deg, #e7eeff 8%, #d9e5fd 42%, #e9def9 57%, #e7eeff 93%);
+  }
+  :is(button,a).button--primary:hover:not(:focus-visible) {
+    background-image: linear-gradient(108deg, #2444cd 8%, #3337ab 42%, #572a8d 57%, #2444cd 93%);
+  }
+}
+@keyframes editorial-link-shimmer {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
