@@ -1,6 +1,6 @@
-# Nurlan Baitleuov · Applied AI Portfolio
+# Nurlan Baitleuov · Applied AI
 
-A static, build-free portfolio focused on bilingual speech recognition, evidence-based evaluation, and applied AI in education.
+A personal engineering site with project case studies, a hands-on speech evaluation lab, and a professional profile. It focuses on bilingual speech recognition, evidence-based evaluation, and applied AI in education.
 
 - **Work:** OquAI, QazaqSpeech, and LLM Evaluation.
 - **Lab:** browser-side edit-distance alignment and error metrics on synthetic Kazakh/Russian examples. It does not run a speech model or send input to a server.
