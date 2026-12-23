@@ -136,6 +136,7 @@
   padding: clamp(.85rem, 2.5vw, 1.85rem) 0;
   text-decoration: none;
 }
+.editorial-work-list a:is(:hover, :focus-visible) { text-decoration: none; }
 .editorial-work-list a:is(:hover, :focus-visible) strong { color: var(--accent); }
 .editorial-work-list strong {
   font-family: var(--editorial-display);
