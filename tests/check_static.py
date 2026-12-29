@@ -21,6 +21,7 @@ EXPECTED = {
     "work/oquai.html",
     "work/qazaqspeech.html",
     "work/llm-evaluation.html",
+    "work/clipfind.html",
     "lab/index.html",
     "about/index.html",
 }

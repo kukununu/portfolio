@@ -19,7 +19,7 @@ from urllib.parse import urljoin, urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PATHS = ("", "work/", "work/oquai.html", "work/qazaqspeech.html", "work/llm-evaluation.html", "lab/", "about/")
+PATHS = ("", "work/", "work/oquai.html", "work/qazaqspeech.html", "work/llm-evaluation.html", "work/clipfind.html", "lab/", "about/")
 SIZES = [(320, 800), (390, 844), (768, 1024), (1280, 900)]
 DEPLOY_DIR = "/portfolio/"
 
